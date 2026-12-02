@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c32">
+<title>Samriddhi Homoeopathic Clinic | Appointment Booking</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101c32;
+  --navy-light:#192a46;
+  --gold:#d5b16d;
+  --gold-light:#f0d9a7;
+  --cream:#faf8f3;
+  --white:#fff;
+  --text:#263248;
+  --muted:#788296;
+  --border:#e8e4da;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body,button,input,select,textarea {
+  font-family:'DM Sans',sans-serif;
+}
+
+h1,h2,h3,h4 {
+  font-family:'Playfair Display',serif;
+}
+
+.tagline,
+.hindi-tagline {
+  font-family:'Yatra One',cursive !important;
+  font-weight:400;
+  letter-spacing:.5px;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.7;
+}
+
+.topbar {
+  background:var(--navy);
+  color:#e9dfc9;
+  text-align:center;
+  padding:9px 15px;
+  font-size:12px;
+  letter-spacing:.4px;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:22px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid rgba(213,177,109,.25);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.brand-icon {
+  width:47px;
+  height:47px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+
+.brand h1 {
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.4;
+}
+
+.brand p {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.nav-btn {
+  text-decoration:none;
+  background:var(--gold);
+  color:var(--navy);
+  padding:11px 20px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.nav-btn:hover {
+  background:var(--gold-light);
+  transform:translateY(-2px);
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 80% 20%,rgba(213,177,109,.15),transparent 35%),
+    linear-gradient(120deg,#101c32,#1c2d49);
+  color:white;
+  padding:75px 7% 85px;
+  text-align:center;
+}
+
+.hero-label {
+  display:inline-block;
+  border:1px solid rgba(213,177,109,.6);
+  color:var(--gold-light);
+  padding:7px 18px;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
+
+.hero h2 {
+  font-size:clamp(30px,5vw,49px);
+  line-height:1.25;
+  font-weight:600;
+  max-width:800px;
+  margin:auto;
+}
+
+.hero h2 span {
+  color:var(--gold);
+}
+
+.hero p {
+  color:#c4ccda;
+  max-width:600px;
+  margin:18px auto 0;
+  font-size:14px;
+}
+
+.hero .tagline {
+  color:var(--gold-light);
+  margin-top:20px;
+  font-size:27px;
+  line-height:1.6;
+}
+
+.hero-line {
+  width:65px;
+  height:2px;
+  background:var(--gold);
+  margin:25px auto 0;
+}
+
+.section {
+  padding:65px 7%;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-heading small {
+  color:#a17e3f;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:11px;
+}
+
+.section-heading h2 {
+  color:var(--navy);
+  font-size:clamp(24px,4vw,33px);
+  margin-top:8px;
+  font-weight:600;
+}
+
+.doctor-card {
+  max-width:800px;
+  margin:auto;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:30px;
+  display:flex;
+  align-items:center;
+  gap:25px;
+  box-shadow:0 12px 35px rgba(16,28,50,.05);
+}
+
+.doctor-icon {
+  min-width:85px;
+  height:85px;
+  border-radius:50%;
+  background:var(--navy);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:35px;
+}
+
+.doctor-info h3 {
+  color:var(--navy);
+  font-size:22px;
+  font-weight:600;
+}
+
+.doctor-info p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+}
+
+.experience {
+  display:inline-block;
+  margin-top:12px;
+  background:#f8f1e4;
+  color:#98733b;
+  padding:6px 13px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:600;
+}
+
+.booking-section {
+  background:#f2efe8;
+}
+
+.booking-container {
+  max-width:850px;
+  margin:auto;
+  background:white;
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:0 15px 45px rgba(16,28,50,.08);
+}
+
+.booking-header {
+  background:var(--navy);
+  color:white;
+  padding:27px 35px;
+  border-bottom:3px solid var(--gold);
+}
+
+.booking-header h2 {
+  font-size:23px;
+  font-weight:600;
+}
+
+.booking-header p {
+  color:#c1cada;
+  font-size:12px;
+  margin-top:5px;
+}
+
+form {
+  padding:35px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.field.full {
+  grid-column:1/-1;
+}
+
+label {
+  color:var(--navy);
+  font-size:12px;
+  font-weight:600;
+}
+
+label span {
+  color:#c45b5b;
+}
+
+input,select,textarea {
+  width:100%;
+  border:1px solid var(--border);
+  background:#fdfcf9;
+  border-radius:8px;
+  padding:13px 14px;
+  font-size:13px;
+  color:var(--text);
+  outline:none;
+  transition:.25s;
+}
+
+input:focus,select:focus,textarea:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(213,177,109,.13);
+  background:white;
+}
+
+input::placeholder,textarea::placeholder {
+  color:#a7adba;
+}
+
+textarea {
+  min-height:115px;
+  resize:vertical;
+}
+
+.mode-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.mode-option {
+  border:1px solid var(--border);
+  background:#fdfcf9;
+  border-radius:9px;
+  padding:15px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.mode-option:has(input:checked) {
+  border-color:var(--gold);
+  background:#fbf6eb;
+  box-shadow:0 0 0 2px rgba(213,177,109,.12);
+}
+
+.mode-option input {
+  width:auto;
+  margin-right:7px;
+  accent-color:#a17e3f;
+}
+
+.mode-option strong {
+  display:block;
+  color:var(--navy);
+  font-size:13px;
+  margin-top:7px;
+}
+
+.mode-option small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:3px;
+}
+
+.mode-option label {
+  cursor:pointer;
+}
+
+.mode-option label span {
+  color:inherit;
+}
+
+.mode-note {
+  background:#f8f1e4;
+  color:#806536;
+  border-radius:8px;
+  padding:12px 14px;
+  font-size:11px;
+  margin-top:4px;
+}
+
+.submit-btn {
+  width:100%;
+  margin-top:27px;
+  border:none;
+  background:var(--navy);
+  color:white;
+  padding:15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.submit-btn:hover {
+  background:#263c5d;
+  transform:translateY(-2px);
+}
+
+.submit-btn:disabled {
+  opacity:.65;
+  cursor:wait;
+  transform:none;
+}
+
+.privacy-note {
+  text-align:center;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:15px;
+}
+
+.timing-section {
+  background:white;
+}
+
+.timing-card {
+  max-width:750px;
+  margin:auto;
+  border:1px solid var(--border);
+  background:var(--cream);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.timing-row {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:17px 22px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+.timing-row:last-child {
+  border-bottom:none;
+}
+
+.timing-row strong {
+  color:var(--navy);
+  font-weight:600;
+}
+
+.timing-row span {
+  color:#8c754e;
+  text-align:right;
+}
+
+.closed {
+  color:#b45d5d !important;
+}
+
+.note {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:15px;
+}
+
+footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:35px 20px;
+}
+
+footer h3 {
+  color:var(--gold);
+  font-size:17px;
+  font-weight:600;
+}
+
+footer p {
+  color:#c1cada;
+  font-size:11px;
+  margin-top:8px;
+}
+
+footer .hindi-tagline {
+  color:var(--gold-light);
+  font-size:22px;
+  margin-top:12px;
+}
+
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,.12);
+  margin-top:22px;
+  padding-top:18px;
+  color:#9ba8bb;
+  font-size:10px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding:17px 5%;
+  }
+
+  .brand h1 {
+    font-size:13px;
+  }
+
+  .brand-icon {
+    width:40px;
+    height:40px;
+  }
+
+  .nav-btn {
+    padding:9px 12px;
+    font-size:10px;
+  }
+
+  .hero {
+    padding:60px 6%;
+  }
+
+  .hero .tagline {
+    font-size:23px;
+  }
+
+  .section {
+    padding:48px 5%;
+  }
+
+  .doctor-card {
+    padding:22px;
+    gap:16px;
+  }
+
+  .doctor-icon {
+    min-width:62px;
+    height:62px;
+    font-size:26px;
+  }
+
+  .doctor-info h3 {
+    font-size:17px;
+  }
+
+  .booking-header {
+    padding:23px;
+  }
+
+  form {
+    padding:23px;
+  }
+
+  .form-grid {
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+
+  .mode-options {
+    grid-template-columns:1fr;
+  }
+
+  .timing-row {
+    padding:15px;
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  Appointment Booking • Samriddhi Homoeopathic Clinic
+</div>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">✚</div>
+    <div>
+      <h1>Samriddhi Homoeopathic Clinic</h1>
+      <p>Care • Trust • Wellness</p>
+    </div>
+  </div>
+
+  <a href="#booking" class="nav-btn">Book Appointment</a>
+</header>
+
+<section class="hero">
+  <div class="hero-label">Welcome to our clinic</div>
+
+  <h2>Care That Begins With <span>Understanding</span></h2>
+
+  <p>
+    Your health deserves attention, care and a personalised approach.
+    Request your appointment with us today.
+  </p>
+
+  <div class="tagline" lang="hi">निराश लोगों के लिए आशा</div>
+  <div class="hero-line"></div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <small>Meet Your Doctor</small>
+    <h2>Professional Care & Guidance</h2>
+  </div>
+
+  <div class="doctor-card">
+    <div class="doctor-icon">✚</div>
+
+    <div class="doctor-info">
+      <h3>Dr. A. P. Singh</h3>
+      <p>Homoeopathic Physician</p>
+      <p>Committed to providing attentive and personalised care.</p>
+      <span class="experience">16+ Years of Experience</span>
+    </div>
+  </div>
+</section>
+
+<section class="section booking-section" id="booking">
+  <div class="section-heading">
+    <small>Online Appointment</small>
+    <h2>Book Your Appointment</h2>
+  </div>
+
+  <div class="booking-container">
+
+    <div class="booking-header">
+      <h2>Appointment Request</h2>
+      <p>Choose your consultation method and submit your request.</p>
+    </div>
+
+    <form id="appointmentForm"
+      action="https://api.formsreach.com/submit"
+      method="POST">
+
+      <input type="hidden" name="api_key"
+        value="fr_eb8b27f6f48b6d5330ec397e46b4afc69ee8f792101ccbb5">
+
+      <input type="hidden" name="subject"
+        value="New Clinic Appointment Request">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="name">Patient Name <span>*</span></label>
+          <input type="text" id="name" name="name"
+            placeholder="Enter patient name" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Mobile Number <span>*</span></label>
+          <input type="tel" id="phone" name="phone"
+            placeholder="Enter mobile number"
+            pattern="[0-9]{10}" maxlength="10"
+            inputmode="numeric" required>
+        </div>
+
+        <div class="field full">
+          <label>Consultation Method <span>*</span></label>
+
+          <div class="mode-options">
+
+            <div class="mode-option">
+              <label>
+                <input type="radio" name="consultation_mode"
+                  value="Clinic Visit" checked required>
+                Clinic Visit
+                <strong>Visit the clinic</strong>
+                <small>Choose a time during clinic hours.</small>
+              </label>
+            </div>
+
+            <div class="mode-option">
+              <label>
+                <input type="radio" name="consultation_mode"
+                  value="Online Consultation" required>
+                Online Consultation
+                <strong>Consult online</strong>
+                <small>Request a convenient online time.</small>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="date">Preferred Date <span>*</span></label>
+          <input type="date" id="date"
+            name="appointment_date" required>
+        </div>
+
+        <div class="field">
+          <label for="time">Preferred Time <span>*</span></label>
+          <select id="time" name="preferred_time" required>
+            <option value="">Select preferred time</option>
+            <option value="Morning (10 AM - 2 PM)">
+              Morning (10 AM - 2 PM)
+            </option>
+            <option value="Evening (5 PM - 9 PM)">
+              Evening (5 PM - 9 PM)
+            </option>
+          </select>
+        </div>
+
+        <div class="field full" id="timeNote">
+          <div class="mode-note">
+            Clinic appointments are available during the listed consultation hours.
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="type">Appointment Type <span>*</span></label>
+          <select id="type" name="appointment_type" required>
+            <option value="">Select appointment type</option>
+            <option value="New Consultation">New Consultation</option>
+            <option value="Follow-up Consultation">Follow-up Consultation</option>
+            <option value="General Enquiry">General Enquiry</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="message">Message / Additional Information</label>
+          <textarea id="message" name="message"
+            placeholder="Write your message here..."></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        Submit Appointment Request →
+      </button>
+
+      <p class="privacy-note">
+        Your details will be submitted to the clinic for appointment coordination.
+      </p>
+
+    </form>
+  </div>
+</section>
+
+<section class="section timing-section">
+  <div class="section-heading">
+    <small>Clinic Schedule</small>
+    <h2>Consultation Hours</h2>
+  </div>
+
+  <div class="timing-card">
+
+    <div class="timing-row">
+      <strong>Monday – Thursday</strong>
+      <span>10 AM – 2 PM | 5 PM – 9 PM</span>
+    </div>
+
+    <div class="timing-row">
+      <strong>Friday</strong>
+      <span>5 PM – 9 PM</span>
+    </div>
+
+    <div class="timing-row">
+      <strong>Saturday</strong>
+      <span>10 AM – 2 PM | 5 PM – 9 PM</span>
+    </div>
+
+    <div class="timing-row">
+      <strong>Sunday</strong>
+      <span class="closed">Closed</span>
+    </div>
+
+  </div>
+
+  <p class="note">
+    Online consultation requests are subject to clinic confirmation.
+  </p>
+</section>
+
+<footer>
+  <h3>Samriddhi Homoeopathic Clinic</h3>
+  <p>Dr. A. P. Singh</p>
+  <p class="hindi-tagline" lang="hi">निराश लोगों के लिए आशा</p>
+
+  <div class="footer-bottom">
+    © 2026 Samriddhi Homoeopathic Clinic. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+const dateInput = document.getElementById("date");
+const today = new Date();
+
+const localDate =
+  today.getFullYear() + "-" +
+  String(today.getMonth() + 1).padStart(2, "0") + "-" +
+  String(today.getDate()).padStart(2, "0");
+
+dateInput.min = localDate;
+
+const form = document.getElementById("appointmentForm");
+const phone = document.getElementById("phone");
+const submitBtn = document.getElementById("submitBtn");
+const timeSelect = document.getElementById("time");
+const timeNote = document.getElementById("timeNote");
+
+const modeInputs = document.querySelectorAll(
+  'input[name="consultation_mode"]'
+);
+
+function updateConsultationMode() {
+  const selected = document.querySelector(
+    'input[name="consultation_mode"]:checked'
+  ).value;
+
+  timeSelect.innerHTML = "";
+
+  if (selected === "Clinic Visit") {
+    timeSelect.innerHTML = `
+      <option value="">Select clinic time</option>
+      <option value="Morning (10 AM - 2 PM)">
+        Morning (10 AM - 2 PM)
+      </option>
+      <option value="Evening (5 PM - 9 PM)">
+        Evening (5 PM - 9 PM)
+      </option>
+    `;
+
+    timeNote.innerHTML = `
+      <div class="mode-note">
+        Clinic Visit: Monday–Thursday and Saturday,
+        10 AM–2 PM and 5 PM–9 PM. Friday, 5 PM–9 PM.
+        Sunday closed.
+      </div>
+    `;
+  } else {
+    timeSelect.innerHTML = `
+      <option value="">Select preferred online time</option>
+      <option value="Morning (10 AM - 2 PM)">
+        Morning (10 AM - 2 PM)
+      </option>
+      <option value="Afternoon (2 PM - 5 PM)">
+        Afternoon (2 PM - 5 PM)
+      </option>
+      <option value="Evening (5 PM - 9 PM)">
+        Evening (5 PM - 9 PM)
+      </option>
+    `;
+
+    timeNote.innerHTML = `
+      <div class="mode-note">
+        Online consultation: Your requested time will be
+        reviewed and confirmed by the clinic.
+      </div>
+    `;
+  }
+}
+
+modeInputs.forEach(input => {
+  input.addEventListener("change", updateConsultationMode);
+});
+
+phone.addEventListener("input", function() {
+  this.value = this.value.replace(/\D/g, "").slice(0, 10);
+});
+
+form.addEventListener("submit", function(event) {
+  if (!/^[0-9]{10}$/.test(phone.value)) {
+    event.preventDefault();
+    alert("Please enter a valid 10-digit mobile number.");
+    phone.focus();
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+});
+</script>
+
+</body>
+</html>
